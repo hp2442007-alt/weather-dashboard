@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A responsive real-time weather dashboard built with JavaScript and the Open-Meteo API.">
+  <title>Weatherly | Live Weather Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Weatherly home">
+        <span class="brand-icon" aria-hidden="true">☀</span>
+        <span>weatherly</span>
+      </a>
+      <div class="top-note"><span class="live-dot"></span> LIVE WEATHER</div>
+    </header>
+
+    <section class="intro">
+      <p class="eyebrow">YOUR WEATHER, AT A GLANCE</p>
+      <h1>Forecast made <span>simple.</span></h1>
+      <p class="subheading">Find the latest conditions anywhere in the world.</p>
+    </section>
+
+    <form id="search-form" class="search-form" role="search">
+      <label class="sr-only" for="city-input">Search city</label>
+      <span class="search-icon" aria-hidden="true">⌕</span>
+      <input id="city-input" type="search" placeholder="Search for a city..." value="Ahmedabad" autocomplete="off" required>
+      <button id="search-button" type="submit">Search <span aria-hidden="true">→</span></button>
+    </form>
+    <p id="status" class="status" role="status" aria-live="polite">Loading weather...</p>
+
+    <section id="weather-content" class="weather-content" aria-label="Weather information" hidden>
+      <div class="main-grid">
+        <article class="current-card">
+          <div class="current-top">
+            <div>
+              <p class="card-label">CURRENT WEATHER</p>
+              <h2 id="location-name">Ahmedabad</h2>
+              <p id="location-detail" class="muted">Gujarat, India</p>
+            </div>
+            <div id="weather-icon" class="weather-icon" aria-hidden="true">☀️</div>
+          </div>
+          <div class="temperature-row">
+            <p id="temperature" class="temperature">--°</p>
+            <div class="condition-block">
+              <p id="condition" class="condition">Clear sky</p>
+              <p class="muted">Feels like <strong id="feels-like">--°</strong></p>
+            </div>
+          </div>
+          <div class="current-bottom">
+            <span id="local-date">—</span>
+            <span id="day-summary">Live conditions</span>
+          </div>
+        </article>
+
+        <article class="highlights-card">
+          <div class="section-heading">
+            <div><p class="card-label">TODAY'S</p><h2>Highlights</h2></div>
+            <span class="sun-mark" aria-hidden="true">✦</span>
+          </div>
+          <div class="metrics-grid">
+            <div class="metric"><span class="metric-icon">💧</span><p>Humidity</p><strong id="humidity">--%</strong></div>
+            <div class="metric"><span class="metric-icon">🌬️</span><p>Wind speed</p><strong id="wind">-- km/h</strong></div>
+            <div class="metric"><span class="metric-icon">🌡️</span><p>Feels like</p><strong id="feels-metric">--°</strong></div>
+            <div class="metric"><span class="metric-icon">☀️</span><p>UV index</p><strong id="uv">--</strong></div>
+          </div>
+        </article>
+      </div>
+
+      <section class="forecast-section">
+        <div class="section-heading forecast-heading">
+          <div><p class="card-label">THE NEXT FEW DAYS</p><h2>5-day forecast</h2></div>
+          <span class="muted small">Daily outlook</span>
+        </div>
+        <div id="forecast-list" class="forecast-list"></div>
+      </section>
+      <footer class="footer">Weather data provided by <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a> · Updated when you search</footer>
+    </section>
+    <noscript><p class="noscript">Please enable JavaScript to use the weather dashboard.</p></noscript>
+  </main>
+</body>
+</html>
